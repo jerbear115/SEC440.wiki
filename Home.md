@@ -18,6 +18,12 @@ Welcome to the SEC440 wiki!
 #set interfaces ethernet eth1 vrrp vrrp-group 10 priority '100'    
 #set interfaces ethernet eth1 vrrp vrrp-group 10 sync-group 'lansync-group12'    
 #set interfaces ethernet eth1 vrrp vrrp-group 10 virtual-address '10.0.5.1/24'     
+
+(Allow vrrp through LAN interface)    
+#set firewall name internal rule 10 action 'accept'     
+#set firewall name internal rule 10 description 'Allow LAN'     
+#set firewall name internal rule 10 protocol 'vrrp'     
+#set firewall name internal rule 10 source address '10.0.5.2'    
 ***
 
 **********Vyos02 Configurations:**********    
@@ -39,4 +45,11 @@ Welcome to the SEC440 wiki!
 #set interfaces ethernet eth1 vrrp vrrp-group 10 sync-group 'lansync-group12'    
 #set interfaces ethernet eth1 vrrp vrrp-group 10 virtual-address '10.0.5.1/24'   
 
-Web01 Configs:
+(Allow vrrp through LAN interface)    
+#set firewall name internal rule 10 action 'accept'     
+#set firewall name internal rule 10 description 'Allow LAN'     
+#set firewall name internal rule 10 protocol 'vrrp'     
+#set firewall name internal rule 10 source address '10.0.5.3'   
+
+
+**************Web01 Configs:**************
