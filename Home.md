@@ -6,7 +6,16 @@ Welcome to the SEC440 wiki!
 #set interfaces ethernet eth1 address 10.0.5.2/24   
 #set interfaces ethernet eth1 description LAN      
 #set system gateway-address 10.0.17.2/24    
-#set system name-server 10.0.17.2/24       
+#set system name-server 10.0.17.2/24   
+
+(Configure NAT forwarding for LAN)      
+#set nat source rule 10 description “NAT FROM DMZ to WAN”     
+#set nat source rule 10 outbound-interface eth0        
+#set nat source rule 10 source address 10.0.5.0/24    
+#set nat source rule 10 translation address masquerade    
+commit    
+save     
+    
 
 #set interfaces ethernet eth0 vrrp vrrp-group 162 advertise-interval '1'     
 #set interfaces ethernet eth0 vrrp vrrp-group 162 preempt 'true'   
@@ -32,7 +41,13 @@ Welcome to the SEC440 wiki!
 #set interfaces ethernet eth1 address 10.0.5.3/24   
 #set interfaces ethernet eth1 description LAN      
 #set system gateway-address 10.0.17.2/24    
-#set system name-server 10.0.17.2/24       
+#set system name-server 10.0.17.2/24   
+
+(Configure NAT forwarding for LAN)      
+#set nat source rule 10 description “NAT FROM DMZ to WAN”     
+#set nat source rule 10 outbound-interface eth0        
+#set nat source rule 10 source address 10.0.5.0/24    
+#set nat source rule 10 translation address masquerade       
 
 #set interfaces ethernet eth0 vrrp vrrp-group 162 advertise-interval '1'     
 #set interfaces ethernet eth0 vrrp vrrp-group 162 preempt 'true'   
