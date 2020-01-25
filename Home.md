@@ -14,10 +14,10 @@ Welcome to the SEC440 wiki!
 #set interfaces ethernet eth0 vrrp vrrp-group 162 sync-group 'wansync-group12'    
 #set interfaces ethernet eth0 vrrp vrrp-group 162 virtual-address '10.0.17.82'    
 #set interfaces ethernet eth1 vrrp vrrp-group 10 advertise-interval '1'    
-#set interfaces ethernet eth1 vrrp vrrp-group 162 preempt 'true'     
-#set interfaces ethernet eth1 vrrp vrrp-group 162 priority '100'    
-#set interfaces ethernet eth1 vrrp vrrp-group 162 sync-group 'lansync-group12'    
-#set interfaces ethernet eth1 vrrp vrrp-group 162 virtual-address '10.0.5.1/24'     
+#set interfaces ethernet eth1 vrrp vrrp-group 10 preempt 'true'     
+#set interfaces ethernet eth1 vrrp vrrp-group 10 priority '100'    
+#set interfaces ethernet eth1 vrrp vrrp-group 10 sync-group 'lansync-group12'    
+#set interfaces ethernet eth1 vrrp vrrp-group 10 virtual-address '10.0.5.1/24'     
 ***
 
 **********Vyos02 Configurations:**********    
@@ -34,9 +34,9 @@ Welcome to the SEC440 wiki!
 #set interfaces ethernet eth0 vrrp vrrp-group 162 sync-group 'wansync-group12'    
 #set interfaces ethernet eth0 vrrp vrrp-group 162 virtual-address '10.0.17.82'    
 #set interfaces ethernet eth1 vrrp vrrp-group 10 advertise-interval '1'    
-#set interfaces ethernet eth1 vrrp vrrp-group 162 preempt 'true'     
-#set interfaces ethernet eth1 vrrp vrrp-group 162 priority '150'    
-#set interfaces ethernet eth1 vrrp vrrp-group 162 sync-group 'lansync-group12'    
-#set interfaces ethernet eth1 vrrp vrrp-group 162 virtual-address '10.0.5.1/24'   
+#set interfaces ethernet eth1 vrrp vrrp-group 10 preempt 'true'     
+#set interfaces ethernet eth1 vrrp vrrp-group 10 priority '150'    
+#set interfaces ethernet eth1 vrrp vrrp-group 10 sync-group 'lansync-group12'    
+#set interfaces ethernet eth1 vrrp vrrp-group 10 virtual-address '10.0.5.1/24'   
 
 Web01 Configs:
