@@ -8,15 +8,16 @@ Welcome to the SEC440 wiki!
 #set system gateway-address 10.0.17.2/24    
 #set system name-server 10.0.17.2/24   
 
-(Configure NAT forwarding for LAN)      
+(Configure NAT and DNS forwarding for LAN)      
 #set nat source rule 10 description “NAT FROM DMZ to WAN”     
 #set nat source rule 10 outbound-interface eth0        
 #set nat source rule 10 source address 10.0.5.0/24    
-#set nat source rule 10 translation address masquerade    
+#set nat source rule 10 translation address masquerade  
+#set service dns forwarding listen-on eth1   
 commit    
 save     
-    
 
+(Setup VRRP Master)       
 #set interfaces ethernet eth0 vrrp vrrp-group 162 advertise-interval '1'     
 #set interfaces ethernet eth0 vrrp vrrp-group 162 preempt 'true'   
 #set interfaces ethernet eth0 vrrp vrrp-group 162 priority '100'   
@@ -47,8 +48,10 @@ save
 #set nat source rule 10 description “NAT FROM DMZ to WAN”     
 #set nat source rule 10 outbound-interface eth0        
 #set nat source rule 10 source address 10.0.5.0/24    
-#set nat source rule 10 translation address masquerade       
+#set nat source rule 10 translation address masquerade  
+#set service dns forwarding listen-on eth1        
 
+(Setup VRRP slave)   
 #set interfaces ethernet eth0 vrrp vrrp-group 162 advertise-interval '1'     
 #set interfaces ethernet eth0 vrrp vrrp-group 162 preempt 'true'   
 #set interfaces ethernet eth0 vrrp vrrp-group 162 priority '150'   
