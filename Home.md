@@ -8,7 +8,7 @@ Welcome to the SEC440 wiki!
 #set system gateway-address 10.0.17.2/24    
 #set system name-server 10.0.17.2/24   
 
-(Configure NAT and DNS forwarding for LAN)      
+(Configure NAT and DNS forwarding for LAN **Repeat for each segment WAN, DMZ etc**)       
 #set nat source rule 10 description “NAT FROM DMZ to WAN”     
 #set nat source rule 10 outbound-interface eth0        
 #set nat source rule 10 source address 10.0.5.0/24    
@@ -44,7 +44,7 @@ save
 #set system gateway-address 10.0.17.2/24    
 #set system name-server 10.0.17.2/24   
 
-(Configure NAT forwarding for LAN)      
+(Configure NAT forwarding for LAN **Repeat for each segment WAN, DMZ etc**)       
 #set nat source rule 10 description “NAT FROM DMZ to WAN”     
 #set nat source rule 10 outbound-interface eth0        
 #set nat source rule 10 source address 10.0.5.0/24    
