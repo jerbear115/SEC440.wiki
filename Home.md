@@ -1,4 +1,4 @@
-Welcome to the SEC440 wiki!
+Welcome to the SEC440-Jeremy B wiki!
 
 **********Vyos01 Configurations:**********    
 #set interfaces ethernet eth0 address 10.0.17.112/24   
