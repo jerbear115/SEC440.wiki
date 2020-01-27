@@ -20,8 +20,8 @@ NAT Destination rules:
 #set nat destination rule 10 destination address 10.0.5.100/24   
 #set nat destination rule 10 inbound-interface eth0  
 #set nat destination rule 10 protocol tcp   
-#set nat destination rule 10 translation address 10.0.5.100/24   
-#set nat destination rule 11 description "ssh forward"
+#set nat destination rule 10 translation address 10.0.5.100/24    
+#set nat destination rule 11 description "ssh forward"     
 #set nat destination rule 11 destination address 10.0.5.100/24   
 #set nat destination rule 11 inbound-interface eth0  
 #set nat destination rule 11 protocol tcp   
@@ -69,7 +69,7 @@ NAT Destination rules:
 #set nat destination rule 10 inbound-interface eth0  
 #set nat destination rule 10 protocol tcp   
 #set nat destination rule 10 translation address 10.0.5.100/24   
-#set nat destination rule 11 description "ssh forward"
+#set nat destination rule 11 description "ssh forward"    
 #set nat destination rule 11 destination address 10.0.5.100/24   
 #set nat destination rule 11 inbound-interface eth0  
 #set nat destination rule 11 protocol tcp   
