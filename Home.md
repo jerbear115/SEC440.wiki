@@ -14,6 +14,18 @@ Welcome to the SEC440-Jeremy B wiki!
 #set nat source rule 10 source address 10.0.5.0/24    
 #set nat source rule 10 translation address masquerade  
 #set service dns forwarding listen-on eth1   
+
+NAT Destination rules:
+#set nat destination rule 10 decsription "forward http"   
+#set nat destination rule 10 destination address 10.0.5.100/24   
+#set nat destination rule 10 inbound-interface eth0  
+#set nat destination rule 10 protocol tcp   
+#set nat destination rule 10 translation address 10.0.5.100/24   
+#set nat destination rule 11 description "ssh forward"
+#set nat destination rule 11 destination address 10.0.5.100/24   
+#set nat destination rule 11 inbound-interface eth0  
+#set nat destination rule 11 protocol tcp   
+#set nat destination rule 11 translation address 10.0.5.100/24 
 commit    
 save     
 
@@ -49,7 +61,21 @@ save
 #set nat source rule 10 outbound-interface eth0        
 #set nat source rule 10 source address 10.0.5.0/24    
 #set nat source rule 10 translation address masquerade  
-#set service dns forwarding listen-on eth1        
+#set service dns forwarding listen-on eth1    
+
+NAT Destination rules:
+#set nat destination rule 10 description "forward http"   
+#set nat destination rule 10 destination address 10.0.5.100/24   
+#set nat destination rule 10 inbound-interface eth0  
+#set nat destination rule 10 protocol tcp   
+#set nat destination rule 10 translation address 10.0.5.100/24   
+#set nat destination rule 11 description "ssh forward"
+#set nat destination rule 11 destination address 10.0.5.100/24   
+#set nat destination rule 11 inbound-interface eth0  
+#set nat destination rule 11 protocol tcp   
+#set nat destination rule 11 translation address 10.0.5.100/24 
+commit    
+save       
 
 (Setup VRRP slave)   
 #set interfaces ethernet eth0 vrrp vrrp-group 162 advertise-interval '1'     
@@ -70,4 +96,29 @@ save
 #set firewall name internal rule 10 source address '10.0.5.3'   
 
 
-**************Web01 Configs:**************
+**************Web01 Configs:**************     
+Setup networking:    
+#sudo nano /etc/sysconfig/network-scripts/ifcfg-ens192    
+BOOTPROTO=static    
+ONBOOT=yes   
+IPADDR=10.0.5.100    
+PREFIX=24   
+GATEWAY=10.0.5.1    
+DNS1=10.0.5.1    
+save  
+   
+#sudo adduser jeremy    
+#sudo passwd jeremy   
+#sudo usermod -aG wheel jeremy   
+
+Setup webpage:   
+httpd/conf.d#sudo rm -f welcome.conf   
+#sudo nano index.html     
+Jeremy-Web01!   
+save   
+#Sudo systemctl restart httpd    
+
+Edit firewall to allow http and ssh:   
+#sudo firewall-cmd -permanent --add-port=80/tcp    
+#sudo firewall-cmd -permanent --add-port=22/tcp   
+#sudo firewall-cmd --reload   
