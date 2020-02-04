@@ -145,5 +145,15 @@ network:
     version: 2   
    
 SAVE   
+$sudo netplan apply
+ 
+Allow Pacemaker ports in Firewall:  
+$sudo ufw enable  
+$sudo ufw allow 2224  
+$sudo ufw allow 3121  
+$sudo ufw allow 21064  
+$sudo ufw allow 5405  
+$sudo ufw reload  
+
 
 
