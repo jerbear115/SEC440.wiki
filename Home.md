@@ -13,7 +13,11 @@ Welcome to the SEC440-Jeremy B wiki!
 #set nat source rule 10 outbound-interface eth0        
 #set nat source rule 10 source address 10.0.5.0/24    
 #set nat source rule 10 translation address masquerade  
+
+DNS Forwarding:   
+#set service dns forwarding listen-on eth0    
 #set service dns forwarding listen-on eth1   
+#set service dns forwarding listen-on eth2  
 
 NAT Destination rules:
 #set nat destination rule 10 decsription "forward http"   
