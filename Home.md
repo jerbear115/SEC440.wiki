@@ -126,3 +126,24 @@ Edit firewall to allow http and ssh:
 #sudo firewall-cmd -permanent --add-port=80/tcp    
 #sudo firewall-cmd -permanent --add-port=22/tcp   
 #sudo firewall-cmd --reload   
+
+
+
+
+**************HA1 Configs:**************
+Setup IP, gateway etc:
+$sudo nano /etc/netplan/50-cloud-init.yaml  
+/etc/netplan/50-cloud-init.yaml  
+network:
+    ethernets:
+        ens160:
+            dhcp4: no
+            addresses: [10.0.6.11/24, ]
+            gateway4: 10.0.6.1
+            nameservers:
+                    addresses: [10.0.6.1, ]
+    version: 2
+
+SAVE
+
+
