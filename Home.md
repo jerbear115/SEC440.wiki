@@ -127,6 +127,32 @@ Edit firewall to allow http and ssh:
 #sudo firewall-cmd -permanent --add-port=22/tcp   
 #sudo firewall-cmd --reload   
 
+Pacemaker Configs: 
+#sudo yum install -y httpd  
+#sudo nano /var/www/html/index.html
+Web01-jeremy!
+SAVE
+
+#sudo nano /etc/hosts
+10.0.5.100 NODE1  
+10.0.5.101 NODE2   
+SAVE  
+       
+#sudo yum install -y pacemaker pcs  
+#sudo systemctl start pcsd.service  
+#sudo systemctl enable pcsd.service   
+#sudo passwd  hacluster (enter new password)     
+#sudo pcs cluster auth NODE1 NODE2   
+#sudo pcs cluster setup --name cluster_name NODE1 NODE2  
+#sudo pcs cluster start --all   
+   
+#sudo pcs resource create cluster_ip ocf:heartbeat:IPaddr2 ip=10.0.5.101 cidr_netmask=24 op monitor interval=30s   
+#sudo pcs resource create apache ocf:heartbeat:apache configfile=/etc/httpd/conf/httpd.conf  
+ statusurl="http://localhost/server-status" op monitor interval=1min    
+#sudo pcs constraint colocation add apache with cluster_ip INFINITY   
+#sudo pcs constraint order cluster_ip then apache   
+#sudo pcs constraint   
+#sudo pcs status   
 
 
 
