@@ -127,13 +127,13 @@ Edit firewall to allow http and ssh:
 #sudo firewall-cmd -permanent --add-port=22/tcp   
 #sudo firewall-cmd --reload   
 
-Pacemaker Configs: 
+**Pacemaker Configs:**  
 #sudo yum install -y httpd  
-#sudo nano /var/www/html/index.html
+#sudo nano /var/www/html/index.html   
 Web01-jeremy!
 SAVE
 
-#sudo nano /etc/hosts
+#sudo nano /etc/hosts   
 10.0.5.100 NODE1  
 10.0.5.101 NODE2   
 SAVE  
@@ -154,7 +154,49 @@ SAVE
 #sudo pcs constraint   
 #sudo pcs status   
 
+**************Web02 Configs:**************     
+Setup networking:    
+#sudo nano /etc/sysconfig/network-scripts/ifcfg-ens192    
+BOOTPROTO=static    
+ONBOOT=yes   
+IPADDR=10.0.5.101     
+PREFIX=24   
+GATEWAY=10.0.5.1    
+DNS1=10.0.5.1    
+save  
+   
+#sudo adduser jeremy    
+#sudo passwd jeremy   
+#sudo usermod -aG wheel jeremy   
 
+Setup webpage:   
+httpd/conf.d#sudo rm -f welcome.conf   
+#sudo nano index.html     
+Jeremy-Web02!   
+save   
+#Sudo systemctl restart httpd    
+
+Edit firewall to allow http and ssh:   
+#sudo firewall-cmd -permanent --add-port=80/tcp    
+#sudo firewall-cmd -permanent --add-port=22/tcp   
+#sudo firewall-cmd --reload   
+
+**Pacemaker Configs:**  
+#sudo yum install -y httpd  
+#sudo nano /var/www/html/index.html   
+Web02-jeremy!   
+SAVE   
+
+#sudo nano /etc/hosts   
+10.0.5.100 NODE1  
+10.0.5.101 NODE2   
+SAVE  
+       
+#sudo yum install -y pacemaker pcs  
+#sudo systemctl start pcsd.service  
+#sudo systemctl enable pcsd.service   
+#sudo passwd  hacluster (enter new password)     
+#sudo pcs cluster auth NODE1 NODE2   
 
 **************HA1 Configs:**************
 Setup IP, gateway etc:
