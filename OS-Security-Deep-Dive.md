@@ -21,3 +21,10 @@ Select boot in "Live Mode", Installation process does not need to be used  right
 
 Once booted up, we can then proceed to find and use our security tool to anonymize ourself. 
 
+
+>sudo anonsurf start  
+* Here you can see its starting, it clears out DNS chache, Resolver cache, and closes all applications running like browsers that may have open cookies assigned to your regular IP. 
+ 
+*Entire system is wrapped within a Tor  node, not just the web browser. So lets check our location and new IP it gave us to see that it works.  
+
+
