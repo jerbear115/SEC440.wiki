@@ -6,3 +6,8 @@ Parrot Security is a Debian based OS that uses a Linux 5.5 Kernel. First startin
 ## AnonSurf
 This is a utility included in the Security versions of Parrot OS, and what it does is force all operating system communications route over the TOR network. Rather than only having a web browser capable of onion routing, this tool wraps the entire OS into a TOR exclusive communication, meaning that everything on this system including communication protocols are anonymized including your IP. 
 ![](https://www.ceos3c.com/wp-content/uploads/2018/02/2018-02-07-15_07_32.png)
+
+## Build Notes
+Navigate here to download the OS ISO: https://download.parrot.sh/parrot/iso/4.8/
+*Choose Parrot-security-4.8_x64.iso*
+
