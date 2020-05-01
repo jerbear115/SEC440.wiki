@@ -9,5 +9,15 @@ This is a utility included in the Security versions of Parrot OS, and what it do
 
 ## Build Notes
 Navigate here to download the OS ISO: https://download.parrot.sh/parrot/iso/4.8/
-*Choose Parrot-security-4.8_x64.iso*
+*Choose Parrot-security-4.8_x64.iso* 
+
+We are going to use VMware to run this OS  
+Select create new virtual machine 
+Select choose ISO to run from and select the once download previously 
+Set the OS to Linux and choose Debian 9.x x64 
+Defaults for everything else and create and boot up the vm. 
+
+Select boot in "Live Mode", Installation process does not need to be used  right now. 
+
+Once booted up, we can then proceed to find and use our security tool to anonymize ourself. 
 
